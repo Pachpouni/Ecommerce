@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db
+
+# Keep the bundled motion file in git for easy deployment
+# assets/js/motion.bundle.js is committed intentionally

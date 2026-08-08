@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<link rel="stylesheet" href="/css/error.css">
+
+<main class="error-container">
+    <div class="error-card" data-animate>
+        <div class="error-icon"><i class="fas fa-exclamation-triangle"></i></div>
+        <h1 class="error-title">Something Went Wrong</h1>
+        <p class="error-message">
+            We couldn't complete your request. This may be due to invalid credentials,
+            an expired session, or insufficient permissions.
+        </p>
+        <div class="action-buttons">
+            <a href="/login" class="btn btn-primary-action">Try Again</a>
+            <a href="/register" class="btn btn-secondary">Create Account</a>
+            <a href="/" class="btn btn-secondary">Return Home</a>
+        </div>
+    </div>
+</main>
+
+<script>
+    UI.waitForMotion(() => MotionUI.initPageAnimations());
+</script>
+
+<%- include('partials/footer') %>

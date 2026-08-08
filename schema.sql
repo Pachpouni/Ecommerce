@@ -1,0 +1,39 @@
+-- Pépinière Maamoura — matches MySQL Workbench schema
+
+CREATE SCHEMA IF NOT EXISTS `store` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `store`;
+
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `firstname` VARCHAR(45) NULL DEFAULT NULL,
+  `lastname` VARCHAR(45) NULL DEFAULT NULL,
+  `phone` VARCHAR(8) NULL DEFAULT NULL,
+  `email` VARCHAR(35) NULL DEFAULT NULL,
+  `password` VARCHAR(250) NULL DEFAULT NULL,
+  `loc` VARCHAR(30) NULL DEFAULT NULL,
+  `role` VARCHAR(45) NULL DEFAULT NULL,
+  `pref` VARCHAR(45) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `plants` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(90) NULL DEFAULT NULL,
+  `cat` VARCHAR(25) NULL DEFAULT NULL,
+  `price` DECIMAL(10,0) NULL DEFAULT NULL,
+  `qte` INT NULL DEFAULT NULL,
+  `label` VARCHAR(2000) NULL DEFAULT NULL,
+  `img` VARCHAR(150) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+CREATE TABLE IF NOT EXISTS `orders` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `qte` INT NULL DEFAULT NULL,
+  `productId` INT NOT NULL,
+  `userId` INT NOT NULL,
+  `stat` ENUM('placed', 'Processing', 'done') NULL DEFAULT NULL,
+  PRIMARY KEY (`id`, `productId`, `userId`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- stat NULL = item in cart | 'placed' = order submitted | 'Processing' / 'done' = fulfillment

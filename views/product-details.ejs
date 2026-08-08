@@ -1,0 +1,132 @@
+<%- include('partials/header') %>
+
+<link rel="stylesheet" href="/css/product-details.css">
+
+<main class="container product-details-page">
+    <div class="breadcrumb">
+        <a href="/">Home</a> &gt; <a href="/products">Products</a> &gt; <span><%= product.name %></span>
+    </div>
+
+    <div class="product-container">
+        <div class="product-image-gallery">
+            <img src="<%= product.img || 'https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=600&q=80' %>" alt="<%= product.name %>" class="main-image">
+        </div>
+        
+        <div class="product-info">
+            <h1 class="product-title"><%= product.name %></h1>
+            <div class="product-price"><%= parseFloat(product.price).toFixed(2) %> dt</div>
+            
+            <div class="stock-status <%= product.qte > 0 ? 'in-stock' : 'out-of-stock' %>">
+                <i class="fas fa-circle"></i> <%= product.qte > 0 ? 'In Stock (' + product.qte + ' available)' : 'Out of Stock' %>
+            </div>
+
+            <p class="product-description">
+                <%= product.label || 'A beautiful and vibrant addition to your home or garden. Carefully nurtured and ready to thrive in your space.' %>
+            </p>
+
+            <div class="add-to-cart-form">
+                <div class="quantity-selector">
+                    <label for="quantity">Quantity</label>
+                    <div class="quantity-control">
+                        <button type="button" class="qty-btn minus" id="decreaseQty">-</button>
+                        <input type="number" id="quantity" name="q" value="1" min="1" max="<%= product.qte %>" readonly>
+                        <button type="button" class="qty-btn plus" id="increaseQty">+</button>
+                    </div>
+                </div>
+
+                <button type="button" id="addToCartBtn" class="btn add-to-cart-btn" <%= product.qte <= 0 ? 'disabled' : '' %>>
+                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                </button>
+            </div>
+            
+            <div class="product-meta">
+                <p><strong>Category:</strong> <%= product.cat || 'Indoor Plants' %></p>
+                <p><strong>Care Level:</strong> Moderate</p>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", async () => {
+        const quantityInput = document.getElementById('quantity');
+        const decreaseBtn = document.getElementById('decreaseQty');
+        const increaseBtn = document.getElementById('increaseQty');
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        const maxStock = parseInt(quantityInput.max) || 0;
+        const productId = "<%= product.id %>";
+        let userId = null;
+
+        try {
+            const res = await fetch("/api/connected");
+            const data = await res.json();
+            userId = data.id;
+        } catch (e) {
+            console.error(e);
+        }
+
+        decreaseBtn.addEventListener('click', () => {
+            let val = parseInt(quantityInput.value);
+            if (val > 1) quantityInput.value = val - 1;
+        });
+
+        increaseBtn.addEventListener('click', () => {
+            let val = parseInt(quantityInput.value);
+            if (val < 10 && val < maxStock) {
+                quantityInput.value = val + 1;
+            } else if (val >= maxStock) {
+                alert("Cannot exceed available stock.");
+            }
+        });
+
+        addToCartBtn.addEventListener('click', async () => {
+            if (!userId) {
+                UI.showToast("Please log in to add items to your cart.", "info");
+                setTimeout(() => { window.location.href = "/login"; }, 1200);
+                return;
+            }
+
+            const qte = parseInt(quantityInput.value);
+            addToCartBtn.disabled = true;
+
+            try {
+                const res = await fetch("/api/addOrder", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ u: userId, p: productId, q: qte })
+                });
+                const data = await res.json();
+
+                if (data.status === "okk") {
+                    UI.showToast("Added to cart successfully!");
+                    setTimeout(() => { window.location.href = "/cart"; }, 1000);
+                } else if (data.status === "ordered") {
+                    UI.showToast("This plant is already in your cart.", "info");
+                    addToCartBtn.disabled = false;
+                } else if (data.status === "insufficient_stock") {
+                    UI.showToast("Not enough stock available.", "error");
+                    addToCartBtn.disabled = false;
+                } else {
+                    UI.showToast("Could not add to cart.", "error");
+                    addToCartBtn.disabled = false;
+                }
+            } catch (err) {
+                console.error(err);
+                UI.showToast("An error occurred.", "error");
+                addToCartBtn.disabled = false;
+            }
+        });
+    });
+</script>
+
+<script>
+    UI.waitForMotion(() => {
+        MotionUI.initPageAnimations();
+        const gallery = document.querySelector('.product-image-gallery');
+        if (gallery) MotionUI.animate(gallery, { opacity: [0, 1], x: [-20, 0] }, { duration: 0.6 });
+        const info = document.querySelector('.product-info');
+        if (info) MotionUI.animate(info, { opacity: [0, 1], x: [20, 0] }, { duration: 0.6, delay: 0.15 });
+    });
+</script>
+
+<%- include('partials/footer') %>

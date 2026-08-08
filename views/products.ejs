@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+
+<link rel="stylesheet" href="/css/products.css">
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Bring Nature to Your Home</h1>
+        <p>Discover our premium collection of indoor and outdoor plants that will transform your living space.</p>
+    </div>
+</section>
+
+<main class="container">
+    <section class="featured-plants">
+        <div class="section-title">
+            <h2>Our Premium Plants</h2>
+            <p>Carefully selected plants that will thrive in your home or garden</p>
+        </div>
+
+        <div class="filters">
+            <div class="filter-group" id="category-filter-group">
+                <button class="filter-btn active" data-category="">All Plants</button>
+                <button class="filter-btn" data-category="Indoor">Indoor</button>
+                <button class="filter-btn" data-category="Outdoor">Outdoor</button>
+                <button class="filter-btn" data-category="Succulent">Succulent</button>
+                <button class="filter-btn" data-category="Flowering">Flowering</button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="product-search-input" placeholder="Search plants...">
+            </div>
+        </div>
+
+        <div class="products-grid" id="products-container">
+            <!-- Template card (cloned via JS, hidden at first or cleaned up) -->
+            <div class="product-card" id="template-product-card" style="display: none;">
+                <div class="product-image">
+                    <img src="" alt="Plant image">
+                </div>
+                <div class="product-info">
+                    <span class="product-category"></span>
+                    <h3 class="product-title"></h3>
+                    <p class="product-description"></p>
+                    <div class="product-footer">
+                        <span class="product-price"></span>
+                        <button class="add-to-cart">
+                            <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title">Add to Cart</h3>
+            <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="product-info" style="border-bottom: 1px solid var(--border); padding-bottom: 1rem; margin-bottom: 1rem;">
+                <div class="product-image">
+                    <img id="modal-product-img" src="" alt="Product Image">
+                </div>
+                <div class="product-details">
+                    <h4 id="modal-product-name">Monstera Deliciosa</h4>
+                    <span class="product-category" id="modal-product-cat">Indoor Plant</span>
+                    <div class="product-price" id="modal-product-price">$49.99</div>
+                </div>
+            </div>
+
+            <div class="quantity-selector">
+                <label class="quantity-label">Quantity</label>
+                <div class="quantity-control">
+                    <button class="quantity-btn" id="decreaseQty">-</button>
+                    <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="10" readonly>
+                    <button class="quantity-btn" id="increaseQty">+</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+            <button class="btn btn-primary" id="addToCartBtn" style="background: var(--primary); color: white;">
+                <i class="fas fa-shopping-cart"></i> Add to Cart
+            </button>
+        </div>
+    </div>
+</div>
+
+<script src="/js/products.js"></script>
+
+<%- include('partials/footer') %>

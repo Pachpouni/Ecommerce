@@ -1,0 +1,88 @@
+<%- include('partials/header') %>
+
+<link rel="stylesheet" href="/css/cart.css">
+
+<main class="container">
+    <div class="cart-header">
+        <h1>Your Shopping Cart</h1>
+        <a class="continue-shopping" href="/products">
+            <i class="fas fa-arrow-left"></i> Continue Shopping
+        </a>
+    </div>
+
+    <!-- Active Cart Content -->
+    <div class="cart-content" id="active-cart-wrapper" style="display: none;">
+        <div class="cart-items">
+            <div class="cart-items-header">
+                <div>Product</div>
+                <div>Price</div>
+                <div>Quantity</div>
+                <div>Subtotal</div>
+                <div>Actions</div>
+            </div>
+
+            <div id="cart-items-container">
+                <!-- Template for cloned items -->
+                <div class="cart-item" id="template-cart-item" style="display: none;">
+                    <div class="product-info">
+                        <div class="product-image">
+                            <img src="" alt="Plant image">
+                        </div>
+                        <div class="product-details">
+                            <h3>Product Name</h3>
+                            <p class="cat">Category</p>
+                        </div>
+                    </div>
+                    <div class="price">0.00 dt</div>
+                    <div class="quantity-control">
+                        <button class="quantity-btn minus-btn">-</button>
+                        <input type="number" class="quantity-input" value="1" min="1" max="10" readonly>
+                        <button class="quantity-btn plus-btn">+</button>
+                    </div>
+                    <div class="subtotal">0.00 dt</div>
+                    <div class="item-actions">
+                        <button class="edit-btn" title="Save quantity">
+                            <i class="fas fa-save"></i>
+                        </button>
+                        <button class="remove-btn" title="Remove item">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <h3 class="summary-title">Order Summary</h3>
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">0.00 dt</span>
+            </div>
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>Free</span>
+            </div>
+            <div class="summary-row">
+                <span>Tax (8%)</span>
+                <span id="summary-tax">0.00 dt</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="summary-total">0.00 dt</span>
+            </div>
+            <button class="checkout-btn" id="cart-checkout-btn">Place Order</button>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-cart" id="empty-cart-state">
+        <i class="fas fa-shopping-cart"></i>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added any premium plants to your cart yet.</p>
+        <a href="/products" class="shop-btn">Start Shopping</a>
+    </div>
+</main>
+
+<script src="/js/cart.js"></script>
+
+<%- include('partials/footer') %>

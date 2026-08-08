@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pépinière Maamoura - Premium indoor and outdoor plants in Tunisia">
+    <title>Pépinière Maamoura | Plant Nursery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-hover: #059669;
+            --primary-light: #ecfdf5;
+            --dark: #064e3b;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 25px -5px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.04);
+            --radius: 12px;
+            --radius-md: 16px;
+            --error: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.85rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-container i {
+            color: var(--primary);
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: color 0.2s ease;
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav li.active a {
+            color: var(--primary);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            transition: all 0.25s ease;
+        }
+
+        .cart-icon:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background-color: var(--error);
+            color: white;
+            border-radius: 50%;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            border: 2px solid var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-nav-login {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 0.55rem 1.35rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-nav-login:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-nav-logout {
+            background-color: #fef2f2 !important;
+            color: var(--error) !important;
+            box-shadow: none;
+        }
+
+        main {
+            flex: 1;
+        }
+
+        @media (max-width: 768px) {
+            .logo-container span {
+                font-size: 1.05rem;
+            }
+
+        header {
+            gap: 0.75rem;
+            position: sticky;
+        }
+
+        nav {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 200;
+        }
+        }
+
+        @media (max-width: 380px) {
+            .logo-container span {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-loader" id="page-loader">
+        <i class="fas fa-leaf loader-leaf"></i>
+    </div>
+
+    <header>
+        <a href="/" class="logo-container">
+            <i class="fas fa-leaf"></i>
+            <span>Pépinière Maamoura</span>
+        </a>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <ul id="navbar-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/products">Plants</a></li>
+                <li>
+                    <a href="/cart" class="cart-icon" aria-label="Shopping cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="header-cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <script src="/js/ui.js"></script>
+    <script src="/js/motion.bundle.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            const loader = document.getElementById("page-loader");
+            if (loader) {
+                setTimeout(() => loader.classList.add("hidden"), 400);
+            }
+
+            const navbar = document.getElementById("navbar-links");
+            const cartCountEl = document.getElementById("header-cart-count");
+            const mobileBtn = document.getElementById("mobile-menu-btn");
+
+            mobileBtn?.addEventListener("click", () => {
+                navbar.classList.toggle("open");
+                mobileBtn.querySelector("i").classList.toggle("fa-bars");
+                mobileBtn.querySelector("i").classList.toggle("fa-times");
+            });
+
+            navbar.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => {
+                    navbar.classList.remove("open");
+                    const icon = mobileBtn?.querySelector("i");
+                    if (icon) {
+                        icon.classList.add("fa-bars");
+                        icon.classList.remove("fa-times");
+                    }
+                });
+            });
+
+            try {
+                const res = await fetch("/api/connected");
+                const stat = await res.json();
+
+                navbar.querySelectorAll(".dynamic-nav-item").forEach((item) => item.remove());
+
+                if (stat.id) {
+                    try {
+                        const cartRes = await fetch("/api/getcart");
+                        if (cartRes.ok) {
+                            const cartData = await cartRes.json();
+                            if (cartData?.data) {
+                                cartCountEl.textContent = cartData.data.length;
+                            }
+                        }
+                    } catch (e) {
+                        console.error(e);
+                    }
+
+                    if (stat.role === "admin") {
+                        const adminLi = document.createElement("li");
+                        adminLi.className = "dynamic-nav-item";
+                        adminLi.innerHTML = `<a href="/admin"><i class="fas fa-cog"></i> Admin</a>`;
+                        const cartLi = navbar.querySelector(".cart-icon").closest("li");
+                        navbar.insertBefore(adminLi, cartLi);
+                    }
+
+                    const logoutLi = document.createElement("li");
+                    logoutLi.className = "dynamic-nav-item";
+                    logoutLi.innerHTML = `<a id="nav-logout-btn" class="btn-nav-login btn-nav-logout">Logout</a>`;
+                    navbar.appendChild(logoutLi);
+
+                    document.getElementById("nav-logout-btn").addEventListener("click", async () => {
+                        await fetch("/logout", { method: "POST" });
+                        window.location.href = "/";
+                    });
+                } else {
+                    const loginLi = document.createElement("li");
+                    loginLi.className = "dynamic-nav-item";
+                    loginLi.innerHTML = `<a href="/login" class="btn-nav-login">Login</a>`;
+                    navbar.appendChild(loginLi);
+                    cartCountEl.textContent = "0";
+                }
+            } catch (err) {
+                console.error("Auth script error:", err);
+            }
+        });
+    </script>

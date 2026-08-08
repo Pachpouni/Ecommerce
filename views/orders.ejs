@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="/css/orders.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-receipt"></i> Order Management</h1>
+            <a class="back-link" href="#">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Orders</button>
+            <button class="filter-btn" data-filter="placed">Placed</button>
+            <button class="filter-btn" data-filter="processing">Processing</button>
+            <button class="filter-btn" data-filter="done">Done</button>
+        </div>
+
+        <div class="orders-container" id="orders-container">
+            <div class="order-card" id="order-card-template" style="display:none;">
+                <div class="order-header">
+                    <div class="order-info">
+                        <div class="order-number">Order #000</div>
+                        <div class="customer-info"></div>
+                    </div>
+                    <div class="order-status status-placed">Placed</div>
+                </div>
+                <div class="order-items"></div>
+                <div class="order-footer">
+                    <div class="order-total">Total: 0.00 dt</div>
+                    <div class="order-actions">
+                        <label>Update Status:</label>
+                        <select class="status-select">
+                            <option value="placed">Placed</option>
+                            <option value="Processing">Processing</option>
+                            <option value="done">Done</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="empty-orders" id="empty-orders" style="display:none;">
+            <div class="empty-icon"><i class="fas fa-shopping-bag"></i></div>
+            <h2 class="empty-title">No Orders Yet</h2>
+            <p class="empty-text">Orders will appear here once customers place them.</p>
+        </div>
+    </div>
+
+    <script src="/js/orders.js"></script>
+</body>
+</html>

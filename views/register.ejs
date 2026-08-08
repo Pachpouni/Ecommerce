@@ -1,0 +1,106 @@
+<%- include('partials/header') %>
+
+<link rel="stylesheet" href="/css/register.css">
+
+<div class="auth-page">
+    <div class="register-container" data-animate>
+        <div class="register-header">
+            <div class="auth-icon"><i class="fas fa-seedling"></i></div>
+            <h2>Create Your Account</h2>
+            <p>Join our community of plant lovers and enjoy personalized services</p>
+        </div>
+
+        <div class="form">
+            <div class="name-fields">
+                <div class="form-group">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" name="first-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" name="last-name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="loc">Where do you live?</label>
+                <select id="loc" name="loc" required>
+                    <option value="">Select a governorate</option>
+                    <option value="Ariana">Ariana</option>
+                    <option value="Béja">Béja</option>
+                    <option value="Ben Arous">Ben Arous</option>
+                    <option value="Bizerte">Bizerte</option>
+                    <option value="El Kef">El Kef</option>
+                    <option value="Gabes">Gabes</option>
+                    <option value="Gafsa">Gafsa</option>
+                    <option value="Jendouba">Jendouba</option>
+                    <option value="Kairouan">Kairouan</option>
+                    <option value="Kasserine">Kasserine</option>
+                    <option value="Kebili">Kebili</option>
+                    <option value="Mahdia">Mahdia</option>
+                    <option value="Manouba">Manouba</option>
+                    <option value="Medenine">Medenine</option>
+                    <option value="Monastir">Monastir</option>
+                    <option value="Nabeul">Nabeul</option>
+                    <option value="Sfax">Sfax</option>
+                    <option value="Sidi Bouzid">Sidi Bouzid</option>
+                    <option value="Siliana">Siliana</option>
+                    <option value="Sousse">Sousse</option>
+                    <option value="Tataouine">Tataouine</option>
+                    <option value="Tozeur">Tozeur</option>
+                    <option value="Tunis">Tunis</option>
+                    <option value="Zaghouan">Zaghouan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="garden-type">What best describes your garden?</label>
+                <select id="garden-type" name="garden-type" required>
+                    <option value="">Select an option</option>
+                    <option value="indoor">Indoor plants only</option>
+                    <option value="outdoor">Outdoor garden</option>
+                    <option value="both">Both indoor and outdoor</option>
+                    <option value="none">I don't have a garden yet</option>
+                </select>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="agree-terms" name="agree-terms" required>
+                <label for="agree-terms">I agree to the Terms of Service and Privacy Policy</label>
+            </div>
+
+            <button class="btn" id="register-submit-btn">Create Account</button>
+
+            <div class="login-link">
+                <p>Already have an account? <a href="/login">Login here</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/js/register.js"></script>
+<script>
+    UI.waitForMotion(() => MotionUI.initPageAnimations());
+</script>
+
+<%- include('partials/footer') %>
